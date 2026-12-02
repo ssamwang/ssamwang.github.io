@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sam Wang</title>
+<meta name="description" content="Sam Wang - Applied Mathematics and Statistics at Emory University. Optimization for machine learning and agentic AI for scientific computing.">
+<style>
+  :root {
+    --bg: #fdfdfc; --fg: #1c1c1c; --muted: #666; --rule: #e4e4e0; --link: #1a5fb4;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #161616; --fg: #e6e6e6; --muted: #9a9a9a; --rule: #2c2c2c; --link: #78aeed; }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--fg);
+    font: 17px/1.6 Charter, "Bitstream Charter", "Sitka Text", Cambria, Georgia, serif;
+  }
+  main { max-width: 720px; margin: 0 auto; padding: 56px 20px 80px; }
+  h1 { font-size: 2.2rem; margin: 0 0 4px; letter-spacing: .01em; }
+  h2 {
+    font: 600 .8rem/1 system-ui, -apple-system, sans-serif; letter-spacing: .12em; text-transform: uppercase;
+    color: var(--muted); border-bottom: 1px solid var(--rule); padding-bottom: 8px; margin: 44px 0 18px;
+  }
+  h3 { font-size: 1.05rem; margin: 0; }
+  p { margin: 0 0 12px; }
+  a { color: var(--link); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  ul { margin: 8px 0 0; padding-left: 1.2em; }
+  li { margin-bottom: 4px; }
+  .tagline { color: var(--muted); margin-bottom: 14px; }
+  .links { font-family: system-ui, -apple-system, sans-serif; font-size: .95rem; }
+  .links a + a::before { content: "·"; color: var(--muted); margin: 0 10px; display: inline-block; }
+  .entry { margin-bottom: 26px; }
+  .head { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; align-items: baseline; }
+  .date { color: var(--muted); font-size: .9rem; white-space: nowrap; font-family: system-ui, -apple-system, sans-serif; }
+  .sub { color: var(--muted); font-style: italic; }
+  footer { margin-top: 56px; color: var(--muted); font-size: .85rem; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Sam Wang</h1>
+  <p class="tagline">Applied Mathematics and Statistics, Emory University</p>
+  <p class="links">
+    <a href="mailto:sam.wang@emory.edu">Email</a><a href="https://www.linkedin.com/in/samw8">LinkedIn</a><a href="https://github.com/ssamwang">GitHub</a>
+  </p>
+
+  <p>I am a senior at Emory University studying applied mathematics and statistics (GPA 3.91/4.00, graduating May 2027). I work with Dr. Yuanzhe Xi on optimization for machine learning, where I study how much orthogonalization the Muon optimizer actually needs, and on reinforcement learning for AI agents that run scientific computing workflows.</p>
+
+  <h2>Research</h2>
+
+  <div class="entry">
+    <div class="head"><h3>Agentic AI for Scientific Computing</h3><span class="date">Nov 2026 - Present</span></div>
+    <div class="sub">Emory Department of Mathematics, advised by Dr. Yuanzhe Xi</div>
+    <ul>
+      <li>Investigating an RL framework for AI agents that automate multi-stage scientific computing workflows: PDE formulation, discretization, and solver selection.</li>
+      <li>Designing a local workflow memory that stores and retrieves past solution strategies across related problems, guided by simulation accuracy and token cost.</li>
+    </ul>
+  </div>
+
+  <div class="entry">
+    <div class="head"><h3>Optimization for Machine Learning</h3><span class="date">May 2026 - Present</span></div>
+    <div class="sub">Emory Department of Mathematics, advised by Dr. Yuanzhe Xi</div>
+    <ul>
+      <li>Studied how Newton-Schulz iteration depth in Muon affects orthogonalization, momentum spectra, and transformer training.</li>
+      <li>Found systematic differences in momentum singular-value spectra across attention and MLP projections, and proposed matrix shape rather than layer type as an explanation, supported by analysis of aspect ratio, activation effective dimension, and Marchenko-Pastur theory.</li>
+      <li>Evaluated 9 non-uniform depth policies, matching the validation loss of uniform 5-step Muon with 15% fewer element-iterations, in experiments on GPT-style and Qwen3-1.7B models.</li>
+    </ul>
+  </div>
+
+  <h2>Manuscripts</h2>
+  <p><b>Sam Wang</b>*, Dylan Rybacki*, Trang H. Tran, Tianshi Xu, and Yuanzhe Xi. <i>Newton-Schulz Depth in Muon: Spectral Structure and Training Performance.</i> In preparation for <i>Transactions on Machine Learning Research</i>. <span class="sub">*Equal contribution.</span></p>
+
+  <h2>Projects</h2>
+  <div class="entry">
+    <div class="head"><h3>AI-Powered Adaptive Learning Platform</h3><span class="date">Jan 2024 - May 2024</span></div>
+    <div class="sub">Emory University, with the Department of Biology</div>
+    <ul>
+      <li>Built an LLM-powered learning app that generates questions from course materials, tracks performance, and adjusts difficulty over time.</li>
+      <li>Built a Neo4j knowledge graph linking 22 learning objectives to their most relevant materials through 374 directed edges.</li>
+    </ul>
+  </div>
+
+  <h2>Experience</h2>
+  <div class="entry">
+    <div class="head"><h3>Software Engineer Intern, Harvest Fund Management</h3><span class="date">Jun 2024 - Aug 2024</span></div>
+    <div class="sub">Beijing, China</div>
+    <ul>
+      <li>Built a stock-screening pipeline on open-source language models that scored news and social media posts for sentiment and narrowed the stock universe for analysts.</li>
+      <li>Combined sentiment scores with market data in ML models that forecast price trends.</li>
+    </ul>
+  </div>
+  <div class="entry">
+    <div class="head"><h3>President, International Student Leadership and Advocacy Board</h3><span class="date">Jan 2024 - May 2026</span></div>
+    <div class="sub">Emory University</div>
+    <ul>
+      <li>Led programming, including the annual Global Festival with more than 1,000 attendees.</li>
+    </ul>
+  </div>
+
+  <h2>Outside Work</h2>
+  <p>Soccer, table tennis, calligraphy, and travel (40+ countries).</p>
+
+  <footer>Last updated December 2026</footer>
+</main>
+</body>
+</html>
