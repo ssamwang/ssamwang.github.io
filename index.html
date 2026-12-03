@@ -4,106 +4,364 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sam Wang</title>
-<meta name="description" content="Sam Wang - Applied Mathematics and Statistics at Emory University. Optimization for machine learning and agentic AI for scientific computing.">
+<meta name="description" content="Sam Wang studies applied mathematics and statistics at Emory University and researches how the Muon optimizer spends its compute.">
+<meta name="theme-color" content="#1a40b6">
+<meta property="og:title" content="Sam Wang">
+<meta property="og:description" content="Applied mathematics and statistics at Emory University. Research on Newton-Schulz depth in the Muon optimizer.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ssamwang.github.io/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231a40b6'/%3E%3Cg fill='%23fff'%3E%3Crect x='4' y='12' width='4' height='8'/%3E%3Crect x='10' y='12' width='4' height='8'/%3E%3Crect x='16' y='12' width='4' height='8'/%3E%3Crect x='22' y='12' width='4' height='8' fill='%235b78d6'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preload" href="fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+  @font-face {
+    font-family: "Schibsted Grotesk";
+    font-style: normal;
+    font-weight: 400 900;
+    font-display: swap;
+    src: url("fonts/schibsted-grotesk-latin.woff2") format("woff2");
+  }
+
   :root {
-    --bg: #fdfdfc; --fg: #1c1c1c; --muted: #666; --rule: #e4e4e0; --link: #1a5fb4;
+    --field: oklch(0.43 0.19 265);
+    --ink: oklch(0.99 0.006 265);
+    --tint: oklch(0.87 0.06 265);
+    --rule: oklch(0.6 0.14 265);
+    --ghost: oklch(0.5 0.16 265);
+    --hover: oklch(0.47 0.18 265);
+    --accent: oklch(0.88 0.15 90);
+    --accent-hover: oklch(0.93 0.13 92);
+    --accent-ink: oklch(0.3 0.12 265);
+    --gutter: clamp(16px, 4vw, 56px);
+    --gap: clamp(16px, 2vw, 28px);
+    color-scheme: dark;
   }
   @media (prefers-color-scheme: dark) {
-    :root { --bg: #161616; --fg: #e6e6e6; --muted: #9a9a9a; --rule: #2c2c2c; --link: #78aeed; }
+    :root {
+      --field: oklch(0.28 0.12 265);
+      --tint: oklch(0.84 0.05 265);
+      --rule: oklch(0.45 0.12 265);
+      --ghost: oklch(0.36 0.12 265);
+      --hover: oklch(0.32 0.12 265);
+    }
   }
+
   * { box-sizing: border-box; }
+  html { scrollbar-color: var(--rule) var(--field); -webkit-text-size-adjust: 100%; }
   body {
-    margin: 0; background: var(--bg); color: var(--fg);
-    font: 17px/1.6 Charter, "Bitstream Charter", "Sitka Text", Cambria, Georgia, serif;
+    margin: 0;
+    background: var(--field);
+    color: var(--ink);
+    font: 400 1.125rem/1.55 "Schibsted Grotesk", "Helvetica Neue", Arial, sans-serif;
+    font-kerning: normal;
+    -webkit-font-smoothing: antialiased;
   }
-  main { max-width: 720px; margin: 0 auto; padding: 56px 20px 80px; }
-  h1 { font-size: 2.2rem; margin: 0 0 4px; letter-spacing: .01em; }
-  h2 {
-    font: 600 .8rem/1 system-ui, -apple-system, sans-serif; letter-spacing: .12em; text-transform: uppercase;
-    color: var(--muted); border-bottom: 1px solid var(--rule); padding-bottom: 8px; margin: 44px 0 18px;
+  ::selection { background: var(--accent); color: var(--accent-ink); }
+  a { color: var(--accent); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; transition: text-decoration-thickness 0.2s cubic-bezier(0.22, 1, 0.36, 1); }
+  a:hover { text-decoration-thickness: 3px; }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+  p { margin: 0; }
+  h1, h2, h3 { margin: 0; text-wrap: balance; }
+
+  .skip { position: absolute; left: var(--gutter); top: -100px; background: var(--accent); color: var(--accent-ink); padding: 10px 14px; z-index: 10; font-weight: 600; text-decoration: none; }
+  .skip:focus { top: 12px; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+  .wrap { width: 100%; max-width: 1360px; margin: 0 auto; padding-inline: var(--gutter); }
+  .grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); }
+
+  /* top strip */
+  .strip { padding-block: 20px; font-size: 1rem; }
+  .strip .grid { align-items: baseline; }
+  .strip strong { grid-column: 1 / 4; font-weight: 700; }
+  .strip span { grid-column: 4 / 8; color: var(--tint); }
+  .strip nav { grid-column: 8 / 13; display: flex; gap: 24px; justify-content: flex-end; }
+  .strip nav a { color: var(--ink); text-decoration-color: var(--accent); }
+
+  /* first viewport */
+  .hero { padding-block: clamp(40px, 9vh, 104px) clamp(56px, 10vh, 112px); }
+  .hero .grid { width: 100%; row-gap: 48px; }
+  .hero-text { grid-column: 1 / 8; display: flex; flex-direction: column; gap: clamp(28px, 4vh, 44px); align-self: end; }
+  h1 { font-size: clamp(3.5rem, 1.6rem + 7.6vw, 6rem); line-height: 0.95; font-weight: 700; letter-spacing: -0.03em; }
+  .lead { font-size: clamp(1.25rem, 1rem + 0.8vw, 1.625rem); line-height: 1.4; max-width: 30ch; }
+  .lead b { font-weight: 600; }
+  .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; margin-top: 32px; }
+  .button {
+    display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px;
+    background: var(--accent); color: var(--accent-ink); font-weight: 600; text-decoration: none;
+    transition: transform 0.15s cubic-bezier(0.22, 1, 0.36, 1), background 0.15s;
   }
-  h3 { font-size: 1.05rem; margin: 0; }
-  p { margin: 0 0 12px; }
-  a { color: var(--link); text-decoration: none; }
-  a:hover { text-decoration: underline; }
-  ul { margin: 8px 0 0; padding-left: 1.2em; }
-  li { margin-bottom: 4px; }
-  .tagline { color: var(--muted); margin-bottom: 14px; }
-  .links { font-family: system-ui, -apple-system, sans-serif; font-size: .95rem; }
-  .links a + a::before { content: "·"; color: var(--muted); margin: 0 10px; display: inline-block; }
-  .entry { margin-bottom: 26px; }
-  .head { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; align-items: baseline; }
-  .date { color: var(--muted); font-size: .9rem; white-space: nowrap; font-family: system-ui, -apple-system, sans-serif; }
-  .sub { color: var(--muted); font-style: italic; }
-  footer { margin-top: 56px; color: var(--muted); font-size: .85rem; }
+  .button:hover { background: var(--accent-hover); }
+  .button:active { transform: translateY(1px); }
+  .actions a:not(.button) { display: inline-flex; align-items: center; min-height: 44px; }
+
+  /* depth figure */
+  .depth { grid-column: 8 / 13; align-self: end; margin: 0; }
+  .depth h2 { font-size: 1.25rem; font-weight: 600; letter-spacing: -0.01em; margin-bottom: 6px; }
+  .depth .sub { color: var(--tint); font-size: 1rem; line-height: 1.45; margin-bottom: 20px; }
+  .depth table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  .depth thead, .depth tbody { display: block; }
+  .depth tr { display: grid; grid-template-columns: minmax(0, 1fr) 3rem 4.25rem; column-gap: 14px; align-items: end; }
+  .depth thead th { font-size: 0.8125rem; font-weight: 500; color: var(--tint); text-align: left; padding: 0 0 8px; }
+  .depth thead th.num { text-align: right; }
+  .depth thead .s { display: none; }
+  .depth .groups { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .depth tbody tr { border-top: 1px solid var(--rule); padding: 12px 6px 14px; margin-inline: -6px; transition: background 0.2s; }
+  .depth tbody tr:last-child { border-bottom: 1px solid var(--rule); }
+  .depth tbody tr:hover { background: var(--hover); }
+  .depth tbody :is(th, td) { transition: opacity 0.2s cubic-bezier(0.22, 1, 0.36, 1); }
+  .depth tbody:hover tr:not(:hover) :is(th, td) { opacity: 0.45; }
+  .depth tbody th { grid-column: 1 / -1; text-align: left; font-weight: 500; font-size: 1rem; padding: 0 0 8px; }
+  .depth tbody tr.best th { font-weight: 700; }
+  .depth td { padding: 0; }
+  .depth td.num { text-align: right; font-size: 1rem; line-height: 1; white-space: nowrap; }
+  .depth tr.best td.num { font-weight: 700; }
+  .cells { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; }
+  .cells i { display: block; height: 18px; background: var(--ghost); }
+  .cells i.on { background: var(--ink); }
+  .cells i.on.dim { background: var(--ghost); }
+  .depth .finding { margin-top: 16px; font-size: 1rem; line-height: 1.45; max-width: 46ch; }
+  .depth .source { margin-top: 10px; font-size: 0.8125rem; color: var(--tint); }
+
+  /* sections */
+  section.block { padding-block: clamp(56px, 9vw, 112px); border-top: 1px solid var(--rule); }
+  section.block > .grid { row-gap: 32px; }
+  section.block h2 { grid-column: 1 / 4; font-size: clamp(1.75rem, 1.3rem + 1.3vw, 2.5rem); line-height: 1.1; font-weight: 700; letter-spacing: -0.02em; }
+  .body { grid-column: 4 / 13; display: grid; gap: clamp(40px, 5vw, 64px); }
+  .item { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); column-gap: var(--gap); row-gap: 10px; }
+  .item h3 { grid-column: 1 / 8; font-size: 1.375rem; line-height: 1.25; font-weight: 600; letter-spacing: -0.01em; }
+  .item .when { grid-column: 8 / 10; text-align: right; color: var(--tint); font-size: 1rem; font-variant-numeric: tabular-nums; padding-top: 4px; }
+  .item .where { grid-column: 1 / 10; color: var(--tint); font-size: 1rem; }
+  .item .text { grid-column: 1 / 8; display: grid; gap: 12px; max-width: 68ch; }
+  .item .text p { color: var(--ink); }
+  .paper { grid-column: 1 / 8; padding: 22px 24px; background: var(--hover); display: grid; gap: 6px; max-width: 68ch; }
+  .paper .title { font-weight: 600; font-size: 1.125rem; }
+  .paper .meta { color: var(--tint); font-size: 1rem; }
+
+  .facts { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); column-gap: var(--gap); row-gap: 28px; margin: 0; }
+  .facts > div { grid-column: span 3; }
+  .facts > div.wide { grid-column: span 6; }
+  .facts dt { color: var(--tint); font-size: 1rem; margin-bottom: 4px; }
+  .facts dd { margin: 0; }
+
+  /* close */
+  footer { border-top: 1px solid var(--rule); padding-block: clamp(64px, 10vw, 128px) 32px; }
+  footer .grid { row-gap: 32px; }
+  footer h2 { grid-column: 1 / 4; font-size: clamp(1.75rem, 1.3rem + 1.3vw, 2.5rem); line-height: 1.1; font-weight: 700; letter-spacing: -0.02em; }
+  .mail { grid-column: 4 / 13; font-size: clamp(1.5rem, 0.9rem + 3.6vw, 4.25rem); line-height: 1.05; font-weight: 600; letter-spacing: -0.02em; overflow-wrap: anywhere; }
+  .mail a { text-decoration-thickness: 2px; text-underline-offset: 0.12em; }
+  .mail a:hover { text-decoration-thickness: 5px; }
+  .elsewhere { grid-column: 4 / 13; display: flex; flex-wrap: wrap; gap: 8px 32px; }
+  .elsewhere a { display: inline-flex; align-items: center; min-height: 44px; }
+  .legal { grid-column: 1 / 13; margin-top: clamp(48px, 8vw, 96px); color: var(--tint); font-size: 0.8125rem; }
+
+  @media (max-width: 1080px) {
+    .hero-text { grid-column: 1 / 13; }
+    .depth { grid-column: 1 / 13; max-width: 640px; }
+    .strip strong { display: none; }
+    .strip .grid { display: flex; justify-content: space-between; gap: 16px; }
+    .strip span { white-space: nowrap; }
+  }
+  @media (max-width: 820px) {
+    section.block h2, footer h2 { grid-column: 1 / 13; }
+    .body, .mail, .elsewhere { grid-column: 1 / 13; }
+    .item h3 { grid-column: 1 / 10; }
+    .item .when { grid-column: 1 / 10; text-align: left; padding-top: 0; }
+    .item .text, .paper { grid-column: 1 / 10; }
+    .facts > div, .facts > div.wide { grid-column: span 9; }
+  }
+  @media (max-width: 560px) {
+    .strip nav { gap: 16px; }
+    .strip nav a.hide-s { display: none; }
+    .depth .groups { gap: 6px; }
+    .depth thead .l { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .depth thead .s { display: inline; }
+    .cells { gap: 2px; }
+    .cells i { height: 14px; }
+    .actions .button { width: 100%; justify-content: center; }
+    .paper { padding: 18px; }
+  }
+  @media (max-width: 420px) { .strip .city { display: none; } }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
 </style>
 </head>
 <body>
+<a class="skip" href="#research">Skip to research</a>
+
+<header class="strip">
+  <div class="wrap grid">
+    <strong>Sam Wang</strong>
+    <span>Emory University<span class="city">, Atlanta</span></span>
+    <nav aria-label="Sections">
+      <a href="#research">Research</a>
+      <a href="#experience" class="hide-s">Experience</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
 <main>
-  <h1>Sam Wang</h1>
-  <p class="tagline">Applied Mathematics and Statistics, Emory University</p>
-  <p class="links">
-    <a href="mailto:sam.wang@emory.edu">Email</a><a href="https://www.linkedin.com/in/samw8">LinkedIn</a><a href="https://github.com/ssamwang">GitHub</a>
-  </p>
+  <div class="hero">
+    <div class="wrap grid">
+      <div class="hero-text">
+        <h1>Sam Wang</h1>
+        <div>
+          <p class="lead">Applied mathematics and statistics at Emory, graduating <b>May 2027</b>. I research how the Muon optimizer spends its compute, and I have built ML pipelines in industry.</p>
+          <div class="actions">
+            <a class="button" href="mailto:sam.wang@emory.edu">Email me</a>
+            <a href="https://www.linkedin.com/in/samw8">LinkedIn</a>
+            <a href="https://github.com/ssamwang">GitHub</a>
+          </div>
+        </div>
+      </div>
 
-  <p>I am a senior at Emory University studying applied mathematics and statistics (GPA 3.91/4.00, graduating May 2027). I work with Dr. Yuanzhe Xi on optimization for machine learning, where I study how much orthogonalization the Muon optimizer actually needs, and on reinforcement learning for AI agents that run scientific computing workflows.</p>
-
-  <h2>Research</h2>
-
-  <div class="entry">
-    <div class="head"><h3>Agentic AI for Scientific Computing</h3><span class="date">Nov 2026 - Present</span></div>
-    <div class="sub">Emory Department of Mathematics, advised by Dr. Yuanzhe Xi</div>
-    <ul>
-      <li>Investigating an RL framework for AI agents that automate multi-stage scientific computing workflows: PDE formulation, discretization, and solver selection.</li>
-      <li>Designing a local workflow memory that stores and retrieves past solution strategies across related problems, guided by simulation accuracy and token cost.</li>
-    </ul>
+      <figure class="depth" aria-labelledby="depth-title">
+        <h2 id="depth-title">Where the iterations go</h2>
+        <p class="sub">Newton-Schulz steps per layer group in a 6-layer GPT. Lower loss is better.</p>
+        <table>
+          <thead>
+            <tr>
+              <th scope="col"><span class="groups"><span>QKV</span><span><span class="l">Attn out</span><span class="s" aria-hidden="true">Out</span></span><span><span class="l">MLP up</span><span class="s" aria-hidden="true">Up</span></span><span><span class="l">MLP down</span><span class="s" aria-hidden="true">Down</span></span></span></th>
+              <th scope="col" class="num">Work</th>
+              <th scope="col" class="num">Loss</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">4 steps everywhere</th>
+              <td><span class="groups" aria-hidden="true" style="--r:0"><span class="cells"><i class="on" style="--n:0"></i><i class="on" style="--n:1"></i><i class="on" style="--n:2"></i><i class="on" style="--n:3"></i><i></i><i></i><i></i></span><span class="cells"><i class="on" style="--n:7"></i><i class="on" style="--n:8"></i><i class="on" style="--n:9"></i><i class="on" style="--n:10"></i><i></i><i></i><i></i></span><span class="cells"><i class="on" style="--n:14"></i><i class="on" style="--n:15"></i><i class="on" style="--n:16"></i><i class="on" style="--n:17"></i><i></i><i></i><i></i></span><span class="cells"><i class="on" style="--n:21"></i><i class="on" style="--n:22"></i><i class="on" style="--n:23"></i><i class="on" style="--n:24"></i><i></i><i></i><i></i></span></span><span class="sr">QKV 4, attention output 4, MLP up 4, MLP down 4</span></td>
+              <td class="num">4.00</td>
+              <td class="num">5.6443</td>
+            </tr>
+            <tr>
+              <th scope="row">7 steps on attention output</th>
+              <td><span class="groups" aria-hidden="true" style="--r:1"><span class="cells"><i class="on" style="--n:0"></i><i class="on" style="--n:1"></i><i class="on" style="--n:2"></i><i class="on" style="--n:3"></i><i></i><i></i><i></i></span><span class="cells"><i class="on" style="--n:7"></i><i class="on" style="--n:8"></i><i class="on" style="--n:9"></i><i class="on" style="--n:10"></i><i class="on" style="--n:11"></i><i class="on" style="--n:12"></i><i class="on" style="--n:13"></i></span><span class="cells"><i class="on" style="--n:14"></i><i class="on" style="--n:15"></i><i class="on" style="--n:16"></i><i class="on" style="--n:17"></i><i></i><i></i><i></i></span><span class="cells"><i class="on" style="--n:21"></i><i class="on" style="--n:22"></i><i class="on" style="--n:23"></i><i class="on" style="--n:24"></i><i></i><i></i><i></i></span></span><span class="sr">QKV 4, attention output 7, MLP up 4, MLP down 4</span></td>
+              <td class="num">4.25</td>
+              <td class="num">5.6447</td>
+            </tr>
+            <tr class="best">
+              <th scope="row">5 steps on QKV only</th>
+              <td><span class="groups" aria-hidden="true" style="--r:2"><span class="cells"><i class="on" style="--n:0"></i><i class="on" style="--n:1"></i><i class="on" style="--n:2"></i><i class="on" style="--n:3"></i><i class="on" style="--n:4"></i><i></i><i></i></span><span class="cells"><i class="on" style="--n:7"></i><i class="on" style="--n:8"></i><i class="on" style="--n:9"></i><i class="on" style="--n:10"></i><i></i><i></i><i></i></span><span class="cells"><i class="on" style="--n:14"></i><i class="on" style="--n:15"></i><i class="on" style="--n:16"></i><i class="on" style="--n:17"></i><i></i><i></i><i></i></span><span class="cells"><i class="on" style="--n:21"></i><i class="on" style="--n:22"></i><i class="on" style="--n:23"></i><i class="on" style="--n:24"></i><i></i><i></i><i></i></span></span><span class="sr">QKV 5, attention output 4, MLP up 4, MLP down 4</span></td>
+              <td class="num">4.25</td>
+              <td class="num">5.6361</td>
+            </tr>
+            <tr>
+              <th scope="row">5 steps everywhere</th>
+              <td><span class="groups" aria-hidden="true" style="--r:3"><span class="cells"><i class="on" style="--n:0"></i><i class="on" style="--n:1"></i><i class="on" style="--n:2"></i><i class="on" style="--n:3"></i><i class="on" style="--n:4"></i><i></i><i></i></span><span class="cells"><i class="on" style="--n:7"></i><i class="on" style="--n:8"></i><i class="on" style="--n:9"></i><i class="on" style="--n:10"></i><i class="on" style="--n:11"></i><i></i><i></i></span><span class="cells"><i class="on" style="--n:14"></i><i class="on" style="--n:15"></i><i class="on" style="--n:16"></i><i class="on" style="--n:17"></i><i class="on" style="--n:18"></i><i></i><i></i></span><span class="cells"><i class="on" style="--n:21"></i><i class="on" style="--n:22"></i><i class="on" style="--n:23"></i><i class="on" style="--n:24"></i><i class="on" style="--n:25"></i><i></i><i></i></span></span><span class="sr">QKV 5, attention output 5, MLP up 5, MLP down 5</span></td>
+              <td class="num">5.00</td>
+              <td class="num">5.6384</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="finding">Five steps on QKV alone came close to five steps everywhere, with 15% less work. Seven steps on attention output, at the same work, did not help.</p>
+        <p class="source">Mean validation loss over three held-out seeds on WikiText-2. Work is the parameter-weighted average number of iterations, not FLOPs or runtime.</p>
+      </figure>
+    </div>
   </div>
 
-  <div class="entry">
-    <div class="head"><h3>Optimization for Machine Learning</h3><span class="date">May 2026 - Present</span></div>
-    <div class="sub">Emory Department of Mathematics, advised by Dr. Yuanzhe Xi</div>
-    <ul>
-      <li>Studied how Newton-Schulz iteration depth in Muon affects orthogonalization, momentum spectra, and transformer training.</li>
-      <li>Found systematic differences in momentum singular-value spectra across attention and MLP projections, and proposed matrix shape rather than layer type as an explanation, supported by analysis of aspect ratio, activation effective dimension, and Marchenko-Pastur theory.</li>
-      <li>Evaluated 9 non-uniform depth policies, matching the validation loss of uniform 5-step Muon with 15% fewer element-iterations, in experiments on GPT-style and Qwen3-1.7B models.</li>
-    </ul>
-  </div>
+  <section class="block" id="research" aria-labelledby="research-h">
+    <div class="wrap grid">
+      <h2 id="research-h">Research</h2>
+      <div class="body">
+        <article class="item">
+          <h3>Newton-Schulz depth in the Muon optimizer</h3>
+          <p class="when">May 2026 - now</p>
+          <p class="where">Emory Department of Mathematics, with Dr. Yuanzhe Xi</p>
+          <div class="text">
+            <p>Muon orthogonalizes each momentum matrix with a few Newton-Schulz iterations, and every model pays for them on every step. I study how that depth changes momentum spectra and training across attention and MLP projections, in nanoGPT and Qwen3-1.7B.</p>
+            <p>On the theory side, I worked on how input-activation correlations and effective dimension shape gradient spectra, and proved finite-step bounds on how well Newton-Schulz covers the spectrum, small singular values included. In experiments, giving the fifth iteration only to the QKV projection came close to uniform five-step Muon with 15% fewer element-iterations.</p>
+          </div>
+          <div class="paper">
+            <span class="title">Newton-Schulz Depth in Muon: Spectral Structure and Training Performance</span>
+            <span><b>Sam Wang</b>*, Dylan Rybacki*, Trang H. Tran, Tianshi Xu, Yuanzhe Xi</span>
+            <span class="meta">Manuscript in preparation. The preprint will be posted here when it is released. *Equal contribution.</span>
+          </div>
+        </article>
 
-  <h2>Manuscripts</h2>
-  <p><b>Sam Wang</b>*, Dylan Rybacki*, Trang H. Tran, Tianshi Xu, and Yuanzhe Xi. <i>Newton-Schulz Depth in Muon: Spectral Structure and Training Performance.</i> In preparation for <i>Transactions on Machine Learning Research</i>. <span class="sub">*Equal contribution.</span></p>
+        <article class="item">
+          <h3>Reinforcement learning for scientific computing agents</h3>
+          <p class="when">Nov 2026 - now</p>
+          <p class="where">Emory Department of Mathematics, with Dr. Yuanzhe Xi</p>
+          <div class="text">
+            <p>A new project on agents that run multi-stage scientific computing workflows: setting up a PDE, choosing a discretization, picking a solver. I am designing a memory that lets the agent reuse strategies from related problems, judged on simulation accuracy and token cost.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
 
-  <h2>Projects</h2>
-  <div class="entry">
-    <div class="head"><h3>AI-Powered Adaptive Learning Platform</h3><span class="date">Jan 2024 - May 2024</span></div>
-    <div class="sub">Emory University, with the Department of Biology</div>
-    <ul>
-      <li>Built an LLM-powered learning app that generates questions from course materials, tracks performance, and adjusts difficulty over time.</li>
-      <li>Built a Neo4j knowledge graph linking 22 learning objectives to their most relevant materials through 374 directed edges.</li>
-    </ul>
-  </div>
+  <section class="block" id="experience" aria-labelledby="experience-h">
+    <div class="wrap grid">
+      <h2 id="experience-h">Experience</h2>
+      <div class="body">
+        <article class="item">
+          <h3>Software Engineer Intern, Harvest Fund Management</h3>
+          <p class="when">Jun - Aug 2024</p>
+          <p class="where">Beijing</p>
+          <div class="text">
+            <p>Built a stock-screening pipeline on open-source language models that scored news and social media posts for sentiment and narrowed the stock universe for analysts. Combined those scores with market data in models that forecast price trends.</p>
+          </div>
+        </article>
 
-  <h2>Experience</h2>
-  <div class="entry">
-    <div class="head"><h3>Software Engineer Intern, Harvest Fund Management</h3><span class="date">Jun 2024 - Aug 2024</span></div>
-    <div class="sub">Beijing, China</div>
-    <ul>
-      <li>Built a stock-screening pipeline on open-source language models that scored news and social media posts for sentiment and narrowed the stock universe for analysts.</li>
-      <li>Combined sentiment scores with market data in ML models that forecast price trends.</li>
-    </ul>
-  </div>
-  <div class="entry">
-    <div class="head"><h3>President, International Student Leadership and Advocacy Board</h3><span class="date">Jan 2024 - May 2026</span></div>
-    <div class="sub">Emory University</div>
-    <ul>
-      <li>Led programming, including the annual Global Festival with more than 1,000 attendees.</li>
-    </ul>
-  </div>
+        <article class="item">
+          <h3>Adaptive learning app with Emory Biology</h3>
+          <p class="when">Jan - May 2024</p>
+          <p class="where">Emory University</p>
+          <div class="text">
+            <p>An LLM app that writes practice questions from course materials, tracks how each student answers and adjusts the difficulty. I built the Neo4j knowledge graph that links 22 learning objectives to their materials through 374 directed edges.</p>
+          </div>
+        </article>
 
-  <h2>Outside Work</h2>
-  <p>Soccer, table tennis, calligraphy, and travel (40+ countries).</p>
+        <article class="item">
+          <h3>President, International Student Leadership and Advocacy Board</h3>
+          <p class="when">Jan 2024 - May 2026</p>
+          <p class="where">Emory University</p>
+          <div class="text">
+            <p>Ran the board's programming, including the annual Global Festival with more than 1,000 attendees, holiday events for students far from home and care packages during finals.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
 
-  <footer>Last updated December 2026</footer>
+  <section class="block" id="education" aria-labelledby="education-h">
+    <div class="wrap grid">
+      <h2 id="education-h">Education and tools</h2>
+      <div class="body">
+        <dl class="facts">
+          <div class="wide"><dt>Degree</dt><dd>B.S. in Applied Mathematics and Statistics, Emory University, May 2027</dd></div>
+          <div><dt>GPA</dt><dd>3.91 / 4.00</dd></div>
+          <div class="wide"><dt>Coursework</dt><dd>Nonlinear Optimization, Probabilistic Machine Learning, Graduate Probability, Real Analysis I, Numerical Analysis, Mathematical Statistics I and II, Honors Linear Algebra</dd></div>
+          <div><dt>Languages</dt><dd>Python, R, SQL, MATLAB, Java, Bash, LaTeX</dd></div>
+          <div class="wide"><dt>Tools</dt><dd>PyTorch, pandas, NumPy, Matplotlib, Git, SLURM, Jupyter</dd></div>
+          <div><dt>Outside work</dt><dd>Calligraphy, soccer, table tennis, and travel to more than 40 countries</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
 </main>
+
+<footer id="contact">
+  <div class="wrap grid">
+    <h2>Contact</h2>
+    <p class="mail"><a href="mailto:sam.wang@emory.edu">sam.wang@emory.edu</a></p>
+    <p class="elsewhere"><a href="https://www.linkedin.com/in/samw8">LinkedIn</a><a href="https://github.com/ssamwang">GitHub</a></p>
+    <p class="legal">Sam Wang, Atlanta. Updated December 2026.</p>
+  </div>
+</footer>
+<script>
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    // Cells are lit by default; this only replays the ignition, one instant swap per cell.
+    document.querySelectorAll(".depth .groups").forEach((row) => {
+      const r = +row.style.getPropertyValue("--r");
+      row.querySelectorAll("i.on").forEach((cell) => {
+        const n = +cell.style.getPropertyValue("--n");
+        cell.classList.add("dim");
+        setTimeout(() => cell.classList.remove("dim"), 120 + r * 200 + n * 28);
+      });
+    });
+  }
+</script>
 </body>
 </html>
